@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Data / models / outputs
+data/*.csv
+!data/.gitkeep
+*.keras
+*.h5
+*.pkl
+*.joblib
+outputs/
+models/
+
+# Logs
+*.log
+
+# Environment files
+.env
+
+# Local notebook refactor scratch files
+notebook_code_extract*.txt
+notebook_patch_debug*.txt
+patch_notebooks.py

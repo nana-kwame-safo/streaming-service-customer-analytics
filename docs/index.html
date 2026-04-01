@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Streaming Service Customer Analytics</title>
+  <meta name="description" content="Applied machine learning portfolio project exploring monthly spend prediction, churn risk classification, and customer segmentation for a subscription streaming service." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav container">
+      <div class="brand">Streaming Service Customer Analytics</div>
+      <div class="nav-links">
+        <a href="#results">Results</a>
+        <a href="#insights">Insights</a>
+        <a href="#workflow">Workflow</a>
+      </div>
+    </nav>
+
+    <section class="hero-content container">
+      <div class="hero-copy">
+        <p class="eyebrow">Applied machine learning portfolio project</p>
+        <h1>Turning customer data into spend, churn, and segmentation decisions.</h1>
+        <p class="lead">
+          This project uses a 5,000-row subscription streaming-service dataset to answer three practical questions:
+          what drives monthly spend, which customers are most at risk of churn, and whether the customer base
+          separates into meaningful operational segments.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" id="repoLink" href="#" target="_blank" rel="noopener noreferrer">View GitHub Repo</a>
+          <a class="button button-secondary" id="summaryLink" href="#" target="_blank" rel="noopener noreferrer">Read Project Summary</a>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-label">Best spend model</span>
+          <span class="stat-value">R2 ~= 0.886</span>
+          <span class="stat-sub">RMSE ~= 3.20</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Best single driver</span>
+          <span class="stat-value">Satisfaction</span>
+          <span class="stat-sub">R2 ~= 0.534</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Best churn model</span>
+          <span class="stat-value">Gradient Boosting</span>
+          <span class="stat-sub">AUC ~= 1.00</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Segmentation quality</span>
+          <span class="stat-value">Exploratory</span>
+          <span class="stat-sub">Silhouette ~= 0.165</span>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="section container" id="questions">
+      <div class="section-heading">
+        <p class="eyebrow">Business questions</p>
+        <h2>What the analysis set out to answer</h2>
+      </div>
+      <div class="grid-three">
+        <article class="panel">
+          <h3>Spend prediction</h3>
+          <p>Which customer attributes are most useful for predicting monthly spend, and how far can classical and neural models push performance?</p>
+        </article>
+        <article class="panel">
+          <h3>Churn risk</h3>
+          <p>Which classification models are strongest for identifying churn risk and supporting targeted retention action?</p>
+        </article>
+        <article class="panel">
+          <h3>Segmentation</h3>
+          <p>Does unsupervised learning reveal customer groups that are useful for exploration, campaign ideas, or persona work?</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section alt" id="results">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Key results</p>
+          <h2>The strongest project evidence</h2>
+          <p class="section-text">The supervised tasks are the clearest wins. Spend is highly predictable, churn risk is especially learnable, and clustering adds exploratory value without matching the reliability of the supervised models.</p>
+        </div>
+
+        <div class="results-grid">
+          <article class="feature-card wide">
+            <div class="feature-copy">
+              <span class="feature-tag">Churn classification</span>
+              <h3>Churn ranking is the most deployment-ready outcome.</h3>
+              <p>Gradient boosting leads the churn benchmark and the ROC comparison shows near-perfect separation on the holdout split. This is the part of the project with the strongest immediate operational value.</p>
+            </div>
+            <figure class="feature-figure">
+              <img src="assets/roc_curves.png" alt="ROC curves for churn models" />
+              <figcaption>ROC comparison for the main churn models.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-copy">
+              <span class="feature-tag">Spend prediction</span>
+              <h3>The best classical model fits monthly spend strongly.</h3>
+              <p>Ridge regression reaches about R² ≈ 0.886 with RMSE ≈ 3.20, showing that monthly spend is highly predictable from the available customer signals.</p>
+            </div>
+            <figure class="feature-figure">
+              <img src="assets/multifeature_regression_actual_vs_predicted.png" alt="Predicted versus actual monthly spend" />
+              <figcaption>Predicted versus actual monthly spend for the best-performing classical regression model.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-copy">
+              <span class="feature-tag">Single-feature baselines</span>
+              <h3>Satisfaction is the clearest standalone commercial signal.</h3>
+              <p>Satisfaction_Score is the strongest single-feature spend predictor, which supports a business narrative centred on customer experience and value.</p>
+            </div>
+            <figure class="feature-figure">
+              <img src="assets/single_feature_model_comparison_r2.png" alt="Single-feature spend model comparison" />
+              <figcaption>Best single-feature spend performance by variable.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-copy">
+              <span class="feature-tag">Segmentation</span>
+              <h3>Clustering is useful, but exploratory rather than decisive.</h3>
+              <p>The best k-means solution uses k = 2, but the silhouette score remains modest. The segment story is interesting, though weaker than the spend and churn tasks.</p>
+            </div>
+            <figure class="feature-figure">
+              <img src="assets/kmeans_pca_clusters.png" alt="k-means clusters in PCA space" />
+              <figcaption>PCA view of the best k-means clustering result.</figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="insights">
+      <div class="section-heading">
+        <p class="eyebrow">Recommended actions</p>
+        <h2>What the project suggests in business terms</h2>
+      </div>
+      <div class="grid-two">
+        <article class="panel bullet-panel">
+          <h3>What to act on first</h3>
+          <ul>
+            <li>Use customer satisfaction as a leading commercial signal because it is the clearest standalone driver of monthly spend.</li>
+            <li>Prioritize churn modelling for operational use because the classification performance is strong enough to support targeted retention workflows.</li>
+            <li>Treat the ANN as a benchmark rather than a deployment winner because the best classical tabular model is at least as strong and easier to explain.</li>
+            <li>Use clustering as a hypothesis-generation tool for campaign ideas or persona work, not as the primary decision engine in version one.</li>
+          </ul>
+        </article>
+        <article class="panel bullet-panel">
+          <h3>What makes the repo credible</h3>
+          <ul>
+            <li>Simple, defensible preprocessing choices.</li>
+            <li>Clear baseline-to-benchmark model progression.</li>
+            <li>Balanced interpretation of strong and weak sections.</li>
+            <li>Reusable helper modules instead of repeated notebook code.</li>
+            <li>Separation of analysis, figures, and project documentation.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section alt" id="workflow">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Workflow</p>
+          <h2>How the repo is organised</h2>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="panel">
+            <h3>Notebook flow</h3>
+            <ol>
+              <li>01_data_audit_and_preprocessing.ipynb</li>
+              <li>02_spend_prediction_single_feature_baselines.ipynb</li>
+              <li>03_spend_prediction_multifeature_models.ipynb</li>
+              <li>04_ann_spend_prediction.ipynb</li>
+              <li>05_churn_classification.ipynb</li>
+              <li>06_customer_segmentation.ipynb</li>
+            </ol>
+          </article>
+
+          <article class="panel code-panel">
+            <h3>Repo layout</h3>
+<pre><code>streaming-service-customer-analytics/
+|-- README.md
+|-- SUMMARY.md
+|-- config.py
+|-- requirements.txt
+|-- data/
+|-- figures/
+|-- notebooks/
+|-- src/
+\-- docs/
+</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="publish">
+      <div class="section-heading">
+        <p class="eyebrow">GitHub Pages setup</p>
+        <h2>What to do next</h2>
+      </div>
+      <div class="grid-two">
+        <article class="panel bullet-panel">
+          <h3>Before publishing</h3>
+          <ul>
+            <li>Run <code>sync_figures.ps1</code> from the repo root to copy the selected figures into <code>docs/assets/</code>.</li>
+            <li>Update the GitHub URLs in the config block at the bottom of <code>docs/index.html</code>.</li>
+            <li>Commit the <code>docs/</code> folder and pushed figures.</li>
+          </ul>
+        </article>
+        <article class="panel bullet-panel">
+          <h3>Enable Pages</h3>
+          <ul>
+            <li>Open the repository on GitHub.</li>
+            <li>Go to <strong>Settings -> Pages</strong>.</li>
+            <li>Choose <strong>Deploy from branch</strong>.</li>
+            <li>Select the <strong>main</strong> branch and the <strong>/docs</strong> folder.</li>
+            <li>Save, then wait for the site URL to appear.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Built as a GitHub Pages companion for the streaming-service customer analytics portfolio project.</p>
+      <p class="footer-note">Version one emphasizes clarity, evidence, and practical interpretation over heavy engineering polish.</p>
+    </div>
+  </footer>
+
+  <script>
+    const siteConfig = {
+      githubRepoUrl: "https://github.com/nana-kwame-safo/streaming-service-customer-analytics",
+      githubSummaryUrl: "https://github.com/nana-kwame-safo/streaming-service-customer-analytics/blob/main/SUMMARY.md"
+    };
+
+    document.getElementById("repoLink").href = siteConfig.githubRepoUrl;
+    document.getElementById("summaryLink").href = siteConfig.githubSummaryUrl;
+  </script>
+</body>
+</html>
